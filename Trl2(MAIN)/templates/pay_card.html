@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Payment - AUPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-sky-50 to-sky-200 min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="bg-white/80 backdrop-blur-lg sticky top-0 z-10 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="/dashboard" class="flex items-center">
+                    <svg class="h-8 w-8 text-sky-600 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 10V20M16 10V20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2C9.23858 2 7 4.23858 7 7C7 10.5 12 15 12 15C12 15 17 10.5 17 7C17 4.23858 14.7614 2 12 2Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/></svg>
+                    <span class="text-2xl font-bold text-gray-800">AUPS</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Card Payment Options -->
+    <div class="flex flex-col items-center justify-center py-12 px-4">
+        <div class="w-full max-w-md bg-white/70 backdrop-blur-lg p-8 rounded-xl shadow-2xl">
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold text-gray-800">Select Your Bank</h1>
+                <p class="text-gray-600 mt-2">Choose your card provider to continue.</p>
+            </div>
+
+            <form action="/pay/card" method="post" class="space-y-4">
+                <div class="space-y-3">
+                    <label class="flex items-center p-4 bg-gray-50 rounded-lg border border-gray-200 has-[:checked]:bg-sky-50 has-[:checked]:border-sky-400 transition-all cursor-pointer">
+                        <input type="radio" class="form-radio h-5 w-5 text-sky-600 focus:ring-sky-500" name="bank" value="HDFC" checked>
+                        <span class="ml-4 flex items-center text-sm font-medium text-gray-700"><i class="fas fa-university mr-3 text-lg text-gray-500"></i>HDFC Bank</span>
+                    </label>
+                    <label class="flex items-center p-4 bg-gray-50 rounded-lg border border-gray-200 has-[:checked]:bg-sky-50 has-[:checked]:border-sky-400 transition-all cursor-pointer">
+                        <input type="radio" class="form-radio h-5 w-5 text-sky-600 focus:ring-sky-500" name="bank" value="AXIS">
+                        <span class="ml-4 flex items-center text-sm font-medium text-gray-700"><i class="fas fa-university mr-3 text-lg text-gray-500"></i>AXIS Bank</span>
+                    </label>
+                    <label class="flex items-center p-4 bg-gray-50 rounded-lg border border-gray-200 has-[:checked]:bg-sky-50 has-[:checked]:border-sky-400 transition-all cursor-pointer">
+                        <input type="radio" class="form-radio h-5 w-5 text-sky-600 focus:ring-sky-500" name="bank" value="KOTAK">
+                        <span class="ml-4 flex items-center text-sm font-medium text-gray-700"><i class="fas fa-university mr-3 text-lg text-gray-500"></i>KOTAK Bank</span>
+                    </label>
+                </div>
+                
+                <div class="pt-6">
+                    <button type="submit" class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-md shadow-lg text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-transform transform hover:scale-105">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        Confirm Payment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

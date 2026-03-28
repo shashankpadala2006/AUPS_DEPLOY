@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Parking Slot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 30px;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        .btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background: #218838;
+        }
+        .top-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .top-buttons form {
+            flex: 1;
+            margin-right: 10px;
+        }
+        .top-buttons .btn-cancel {
+            background: #dc3545;
+        }
+        .top-buttons .btn-logout {
+            background: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Book Parking Slot</h2>
+
+    <div class="top-buttons">
+        <form action="/cancel" method="post">
+            <button class="btn btn-cancel">Cancel Booking</button>
+        </form>
+        <form action="/logout" method="post">
+            <button class="btn btn-logout">Logout</button>
+        </form>
+    </div>
+
+    <form action="/book" method="post">
+        <label for="area">Select Area</label>
+        <select name="area" required>
+            <option value="">-- Choose Mall --</option>
+            <option value="AMB Mall">AMB Mall</option>
+            <option value="Nexus Mall">Nexus Mall</option>
+            <option value="LuLu Mall">LuLu Mall</option>
+            <option value="GVK Mall">GVK Mall</option>
+            <option value="Inorbit Mall">Inorbit Mall</option>
+        </select>
+
+        <label for="vehicle_type">Vehicle Type</label>
+        <select name="vehicle_type" required>
+            <option value="">-- Choose Type --</option>
+            <option value="2 Wheeler">2 Wheeler</option>
+            <option value="4 Wheeler">4 Wheeler</option>
+        </select>
+
+        <label for="slot_time">Slot Time (e.g., 10:00 - 12:00)</label>
+        <input type="text" name="slot_time" placeholder="HH:MM - HH:MM" required>
+
+        <button type="submit" class="btn">Book Slot</button>
+    </form>
+</div>
+
+</body>
+</html>

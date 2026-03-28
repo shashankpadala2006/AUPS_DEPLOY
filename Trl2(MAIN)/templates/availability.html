@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Availability - AUPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-sky-50 to-sky-200 min-h-screen">
+    <nav class="bg-white/80 backdrop-blur-lg sticky top-0 z-10 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="{{ url_for('dashboard') }}" class="flex items-center">
+                    <!-- <i class="fas fa-parking text-sky-600 text-3xl mr-2"></i> -->
+                     <svg class="h-8 w-8 text-sky-600 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 10V20M16 10V20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M12 2C9.23858 2 7 4.23858 7 7C7 10.5 12 15 12 15C12 15 17 10.5 17 7C17 4.23858 14.7614 2 12 2Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle cx="12" cy="7" r="1.5" fill="currentColor"></circle>
+                    </svg>
+                    <span class="text-2xl font-bold text-gray-800">AUPS</span>
+                </a>
+                <div>
+                    <a href="{{ url_for('logout') }}" class="flex items-center text-gray-600 hover:text-sky-700 font-medium px-3 py-2 rounded-md transition-colors">
+                        <i class="fas fa-sign-out-alt mr-2"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto py-12 px-4">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Mall Parking Availability</h1>
+            <p class="text-gray-600 mt-2">Check slot availability based on current bookings in malls across Hyderabad.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for mall, data in slots.items() %}
+            <div class="bg-white/70 backdrop-blur-lg p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 space-y-4">
+                <div class="flex items-center">
+                    <i class="fas fa-store-alt text-2xl text-sky-600 mr-3"></i>
+                    <h2 class="text-xl font-bold text-gray-900">{{ mall }}</h2>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600 font-medium">Available Slots:</span>
+                    <span class="text-2xl font-bold {% if data.available > 20 %}text-green-500{% elif data.available > 0 %}text-orange-500{% else %}text-red-500{% endif %}">{{ data.available }}</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-gray-500">Booked Slots:</span>
+                    <span class="font-semibold text-gray-700">{{ data.booked }}</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                    {% if capacity > 0 %}<div class="bg-sky-500 h-3 rounded-full" style="width: {{ (data.booked / capacity) * 100 }}%"></div>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if video_available %}
+        <div class="mt-16">
+            <div class="text-center mb-8">
+                 <h1 class="text-3xl font-bold text-gray-800">Live Demo Feed</h1>
+                 <p class="text-gray-600 mt-2">A real-time demonstration of parking space detection.</p>
+            </div>
+            <div class="max-w-4xl mx-auto bg-white/70 backdrop-blur-lg rounded-xl shadow-2xl overflow-hidden">
+                 <div class="bg-gray-800 text-white p-4 flex items-center">
+                    <i class="fas fa-video text-xl text-red-500 animate-pulse mr-3"></i>
+                    <h2 class="text-xl font-bold">LIVE: Demo Parking Lot</h2>
+                </div>
+                <div class="p-2 bg-black">
+                    <img src="{{ url_for('live_feed') }}" alt="Live Parking Feed" class="w-full h-auto rounded-lg">
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="mt-16 text-center p-8 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 rounded-lg">
+            <p class="font-bold">Live Demo Feed Unavailable</p>
+            <p>Please make sure `carPark.mp4` and `CarParkPos` files are in the project directory.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Slot - AUPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-sky-50 to-sky-200 min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="bg-white/80 backdrop-blur-lg sticky top-0 z-10 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo and Website Name -->
+                <a href="/dashboard" class="flex items-center">
+                    <svg class="h-8 w-8 text-sky-600 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 10V20M16 10V20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 2C9.23858 2 7 4.23858 7 7C7 10.5 12 15 12 15C12 15 17 10.5 17 7C17 4.23858 14.7614 2 12 2Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="7" r="1.5" fill="currentColor"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-gray-800">AUPS</span>
+                </a>
+                <!-- Logout Button -->
+                <div>
+                    <a href="/logout" class="flex items-center text-gray-600 hover:text-sky-700 font-medium px-3 py-2 rounded-md transition-colors">
+                        <i class="fas fa-sign-out-alt mr-2"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Form -->
+    <div class="flex flex-col items-center justify-center py-12 px-4">
+        <div class="w-full max-w-lg bg-white/70 backdrop-blur-lg p-8 rounded-xl shadow-2xl">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Book a Parking Slot</h1>
+                <p class="text-gray-600 mt-2">Select your preferences to reserve a spot.</p>
+            </div>
+            
+            <form action="/book" method="post" class="space-y-6">
+                <div>
+                    <label for="mall" class="block text-sm font-medium text-gray-700 mb-1">Select Mall</label>
+                    <select id="mall" name="mall" required class="block w-full px-4 py-3 text-gray-800 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                        <option value="AMB Mall">AMB Mall</option>
+                        <option value="Nexus Mall">Nexus Mall</option>
+                        <option value="LuLu Mall">LuLu Mall</option>
+                        <option value="GVK Mall">GVK Mall</option>
+                        <option value="Inorbit Mall">Inorbit Mall</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="vehicle_type" class="block text-sm font-medium text-gray-700 mb-1">Vehicle Type</label>
+                    <select id="vehicle_type" name="vehicle_type" required class="block w-full px-4 py-3 text-gray-800 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                        <option value="Car">Car (₹40/hr)</option>
+                        <option value="Bike">Bike (₹20/hr)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="time_duration" class="block text-sm font-medium text-gray-700 mb-1">Time Duration (in hours)</label>
+                    <input type="number" id="time_duration" name="time_duration" min="1" max="10" value="1" required class="block w-full px-4 py-3 text-gray-800 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-lg text-sm font-medium text-white bg-sky-600 hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 transition-transform transform hover:scale-105">
+                        Proceed to Payment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
